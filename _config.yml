@@ -48,8 +48,7 @@ nav:
   - title: Contact
     url: /contact/
 
-# Replace with your real Formspree form ID after creating a form at formspree.io
-formspree_id: "YOUR_FORM_ID"
+formspree_id: "xnpaaywl"
 
 exclude:
   - Gemfile
