@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<article class="page container project">
+  <p class="eyebrow{% if page.github %} eyebrow-github{% endif %}">
+    {% if page.github %}Open Source · GitHub{% else %}Case Study{% endif %}
+  </p>
+  <h1 class="page-title">{{ page.title }}</h1>
+
+  {% if page.tags %}
+  <div class="tag-row">
+    {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if page.github %}
+  <p class="github-cta">
+    <a class="btn btn-primary" href="{{ page.github }}" target="_blank" rel="noopener">
+      {% include icon-github.html %}View on GitHub
+    </a>
+  </p>
+  {% endif %}
+
+  {% if page.impact_stat %}
+  <div class="stat-block">
+    <span class="stat">{{ page.impact_stat }}</span>
+    <span class="stat-label">{{ page.impact_label }}</span>
+  </div>
+  {% endif %}
+
+  {{ content }}
+
+  <p><a href="{{ '/projects/' | relative_url }}">&larr; Back to Projects</a></p>
+</article>

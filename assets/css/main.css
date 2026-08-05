@@ -1,0 +1,461 @@
+/* ---------------------------------------------------------------
+   Brand tokens
+   --------------------------------------------------------------- */
+:root {
+  --bg: #FFFFFF;
+  --text-primary: #2C2C2A;
+  --text-secondary: #5F5E5A;
+
+  --magenta: #D4537E;
+  --magenta-dark: #993556;
+  --magenta-tint: #FBEAF0;
+
+  --teal: #1D9E75;
+  --teal-dark: #0F6E56;
+  --teal-tint: #E1F5EE;
+
+  --border: #E5E3DD;
+
+  --max-width: 780px;
+}
+
+/* ---------------------------------------------------------------
+   Reset & base
+   --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.6em;
+  color: var(--text-primary);
+}
+
+h1 { font-size: 2rem; font-weight: 600; }
+h2 { font-size: 1.4rem; margin-top: 2.2em; }
+h3 { font-size: 1.1rem; font-weight: 500; }
+
+p { margin: 0 0 1.2em; }
+
+a {
+  color: var(--magenta);
+  text-decoration: none;
+}
+a:hover { color: var(--magenta-dark); text-decoration: underline; }
+
+ul, ol { padding-left: 1.3em; }
+li { margin-bottom: 0.4em; }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  margin-bottom: 1.6em;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  margin-bottom: 0.6em;
+}
+.eyebrow-github { color: var(--magenta-dark); }
+
+/* ---------------------------------------------------------------
+   Nav
+   --------------------------------------------------------------- */
+.site-nav {
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.site-nav .brand {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  color: #2C2C2A;
+}
+.site-nav .brand:hover { text-decoration: none; }
+
+.brand-initial {
+  font-size: 22px;
+  font-weight: 500;
+  color: #993556;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--magenta); text-decoration: none; }
+.nav-links a.active { color: var(--magenta); }
+
+/* ---------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: none; }
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+.github-cta { margin: 1.2em 0; }
+
+.btn-primary {
+  background: var(--magenta);
+  color: #FFFFFF;
+  border-color: var(--magenta);
+}
+.btn-primary:hover { background: var(--magenta-dark); border-color: var(--magenta-dark); color: #fff; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--teal-dark);
+  border-color: var(--teal);
+}
+.btn-secondary:hover { background: var(--teal-tint); color: var(--teal-dark); border-color: var(--teal-dark); }
+
+/* ---------------------------------------------------------------
+   Tags / badges
+   --------------------------------------------------------------- */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.8em 0 1.4em;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--teal-tint);
+  color: var(--teal-dark);
+  white-space: nowrap;
+}
+
+.tag-magenta {
+  background: var(--magenta-tint);
+  color: var(--magenta-dark);
+}
+
+/* ---------------------------------------------------------------
+   Cards / grids
+   --------------------------------------------------------------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 1.6em 0;
+}
+
+.card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+  color: var(--text-primary);
+}
+a.card:hover {
+  border-color: var(--magenta);
+  text-decoration: none;
+}
+.card h3 { margin-bottom: 0.4em; }
+.card h3 a { color: var(--text-primary); }
+.card p { color: var(--text-secondary); margin-bottom: 0.8em; font-size: 0.96rem; }
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 1.4em 0 2em;
+}
+
+.skill-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.skill-card h3 { color: var(--teal-dark); margin-bottom: 0.5em; }
+.skill-card p { color: var(--text-secondary); margin: 0; font-size: 0.95rem; }
+
+/* ---------------------------------------------------------------
+   Stats (projects — let the metrics speak)
+   --------------------------------------------------------------- */
+.stat-block {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 1.2em 0 1.8em;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.stat {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--magenta);
+  line-height: 1;
+}
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* ---------------------------------------------------------------
+   Blog
+   --------------------------------------------------------------- */
+.post-list {
+  margin-top: 1.6em;
+}
+.post-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.post-item:first-child { padding-top: 0; }
+.post-date {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 0.3em;
+}
+.post-item h3 { margin-bottom: 0.3em; }
+.post-item p { color: var(--text-secondary); margin: 0; }
+
+.post-date-full {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 0.2em;
+}
+
+.coming-soon {
+  margin-top: 2.4em;
+  padding-top: 1.6em;
+  border-top: 1px solid var(--border);
+}
+.coming-soon h2 { margin-top: 0; }
+.coming-soon ul { list-style: none; padding-left: 0; }
+.coming-soon li {
+  color: var(--text-secondary);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.coming-soon li:last-child { border-bottom: none; }
+
+/* ---------------------------------------------------------------
+   Forms (Contact)
+   --------------------------------------------------------------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 520px;
+  margin-top: 1.4em;
+}
+.contact-form label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 12px;
+}
+.contact-form input,
+.contact-form textarea {
+  font-family: inherit;
+  font-size: 0.98rem;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--magenta);
+}
+.contact-form button {
+  margin-top: 18px;
+  align-self: flex-start;
+}
+
+/* ---------------------------------------------------------------
+   Hero (home)
+   --------------------------------------------------------------- */
+.hero { padding-top: 3.2em; padding-bottom: 4em; }
+.hero h1 { font-size: 2.3rem; }
+
+.profile-photo-wrap {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 2.8em;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.profile-photo-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-intro { max-width: 640px; margin: 0 auto; text-align: left; }
+
+.profile-label {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+  font-variant: small-caps;
+  color: var(--magenta);
+  margin-bottom: 0.6em;
+}
+
+.profile-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin: 0 0 0.3em;
+}
+
+.profile-handle {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #5F5E5A;
+  margin: 0 0 0.5em;
+}
+
+.profile-contact {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 2.2em;
+}
+
+.profile-bio {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  border-left: 2px solid var(--magenta);
+  padding-left: 1.4em;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.profile-bio strong { font-weight: 600; }
+
+.home-cta {
+  text-align: center;
+  margin-top: 2.4em;
+}
+
+@media (max-width: 640px) {
+  .profile-name { font-size: 2.2rem; }
+}
+
+/* ---------------------------------------------------------------
+   Page / post / project shells
+   --------------------------------------------------------------- */
+.page, .post, .project { padding-top: 2.6em; padding-bottom: 4em; }
+.page-title { margin-bottom: 0.5em; }
+
+/* ---------------------------------------------------------------
+   Footer
+   --------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 3em;
+}
+.site-footer .container {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.site-footer p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+.site-footer a { color: var(--text-secondary); }
+.site-footer a:hover { color: var(--magenta); }
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.social-links a { color: var(--text-secondary); line-height: 0; }
+.social-links a:hover { color: var(--magenta); }
+.social-links svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  display: block;
+}
+
+/* ---------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .hero h1, h1 { font-size: 1.7rem; }
+  .site-nav .container { flex-direction: column; align-items: flex-start; }
+  .nav-links { gap: 16px; }
+  .stat { font-size: 1.8rem; }
+}

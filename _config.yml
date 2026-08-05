@@ -1,0 +1,60 @@
+title: Yamilet Cruz
+name: Yamilet Cruz
+tagline: Threat Intelligence & Vulnerability Management
+description: >-
+  Cybersecurity engineer specializing in threat intelligence and vulnerability
+  management. I turn chaos into control — unpatched systems into policies,
+  blind spots into visibility, silence into metrics executives actually read.
+url: "https://yamilithia.github.io"
+baseurl: ""
+lang: en
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+permalink: /blog/:title/
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+nav:
+  - title: Home
+    url: /
+  - title: Projects
+    url: /projects/
+  - title: Blog
+    url: /blog/
+  - title: Contact
+    url: /contact/
+
+# Replace with your real Formspree form ID after creating a form at formspree.io
+formspree_id: "YOUR_FORM_ID"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - README.md
+  - yamilet-portfolio-brief.md
