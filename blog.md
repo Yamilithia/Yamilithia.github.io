@@ -20,6 +20,5 @@ translating security work into writing.
 <div class="coming-soon">
   <h2>Coming soon</h2>
   <ul>
-    <li>Detecting the absence of detection: a Sentinel use case for catching silent data source outages</li>
   </ul>
 </div>
