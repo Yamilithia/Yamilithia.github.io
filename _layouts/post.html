@@ -2,8 +2,22 @@
 layout: default
 ---
 <article class="page container post">
-  <p class="post-date-full">{{ page.date | date: "%B %-d, %Y" }}</p>
-  <h1 class="page-title">{{ page.title }}</h1>
+  <p class="post-date-full">
+    <span data-lang="en">{{ page.date | date: "%B %-d, %Y" }}</span>
+    {% if page.date_es %}<span data-lang="es" hidden>{{ page.date_es }}</span>{% endif %}
+  </p>
+  <h1 class="page-title">
+    <span data-lang="en">{{ page.title }}</span>
+    {% if page.title_es %}<span data-lang="es" hidden>{{ page.title_es }}</span>{% endif %}
+  </h1>
+
+  {% if page.title_es %}
+  <button type="button" class="btn btn-secondary lang-toggle-btn" data-lang-toggle
+          data-current="en" data-label-en="Traducir al español" data-label-es="Read in English">
+    Traducir al español
+  </button>
+  {% endif %}
+
   {{ content }}
   <p><a href="{{ '/blog/' | relative_url }}">&larr; Back to Blog</a></p>
 </article>
